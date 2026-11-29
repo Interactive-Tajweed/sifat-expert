@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "সিফাত এক্সপার্ট",
+  "short_name": "সিফাত এক্সপার্ট",
+  "lang": "bn",
+  "description": "সিফাতের বৃষ্টি খেলায় আরবি হরফের সিফাত চিনুন। সঠিক কার্ড ঝুড়িতে পড়তে দিন, ভুলটি সরিয়ে দিন।",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#08291d",
+  "background_color": "#08291d",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
