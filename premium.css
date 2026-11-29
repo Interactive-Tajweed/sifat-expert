@@ -1,0 +1,303 @@
+@font-face {
+  font-family: "Sifat Amiri";
+  src: url("./assets/amiri-bold.woff") format("woff");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --ink-green: #06251d;
+  --ivory: #fff5d8;
+  --gold-line: #caa863;
+  --soft-line: rgb(206 177 111 / 45%);
+  --glass: linear-gradient(112deg, #174737f2, #0a3026f5 48%, #0d372bf2);
+  --floor-height: 78px;
+}
+
+body {
+  background: radial-gradient(ellipse at 48% -16%, #244e3e 0%, #0d2c23 40%, #061b16 85%);
+}
+
+main > header {
+  grid-template-columns: minmax(54px, 1fr) auto minmax(92px, 1fr);
+  min-height: 76px;
+  gap: .4rem;
+  padding: .55rem .85rem;
+  border: 1px solid var(--gold-line);
+  border-radius: 18px;
+  background: var(--glass);
+  box-shadow: inset 0 1px 0 #fbebad3d, inset 0 0 0 3px #153e30, 0 5px 16px #03191040;
+}
+
+main > header .brand {
+  min-width: 0;
+}
+
+header .brand small {
+  color: #e0cca2;
+  font-size: .84rem;
+}
+
+header .brand h1 {
+  color: #fae3a1;
+  line-height: 1.3;
+  text-shadow: 0 2px 3px #031d15;
+}
+
+#navigation { justify-self: start; }
+
+.headerTools {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: .38rem;
+}
+
+.headerTools .language, #back, #mute, #pronounce {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 42px;
+  min-height: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid #b69b58;
+  border-radius: 50%;
+  color: #fbe6aa;
+  background: linear-gradient(150deg, #265441, #0c3228);
+  box-shadow: inset 0 1px 0 #ffffff20, 0 2px 4px #001f1840;
+}
+
+.headerTools .language {
+  width: auto;
+  min-width: 42px;
+  padding: 0 .52rem;
+  border-radius: 14px;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+#mute svg, #pronounce svg { display: block; width: 20px; height: 20px; }
+#mute .soundOff, #mute[aria-pressed="true"] .soundWaves { display: none; }
+#mute[aria-pressed="true"] .soundOff { display: initial; }
+
+.sky {
+  border: 1px solid var(--gold-line);
+  border-radius: clamp(18px, 3.2vw, 28px);
+  background:
+    radial-gradient(ellipse at 56% 108%, #23553b 0%, #123a29 39%, transparent 73%),
+    linear-gradient(158deg, #102f28 0%, #08261e 59%, #0b2d22 100%);
+  box-shadow: inset 0 0 0 2px #092f23, 0 0 0 1px #041a12, 0 12px 26px #02130d40;
+}
+
+.sky::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(80px, 26%, 180px);
+  background:
+    radial-gradient(ellipse at 14% -8%, #bfccb450, transparent 44%),
+    radial-gradient(ellipse at 58% -28%, #d0d5c557, transparent 62%),
+    radial-gradient(ellipse at 91% 0%, #a5bcb53d, transparent 41%);
+  pointer-events: none;
+}
+
+.rain {
+  opacity: .15;
+  transform: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='106' height='128' viewBox='0 0 106 128'%3E%3Cpath d='m14 6-4 16m59 47-3 12m-27 22-3 13' fill='none' stroke='%23e2eee1' stroke-width='.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 106px 128px;
+}
+
+.lanes {
+  bottom: var(--floor-height);
+  background: linear-gradient(90deg, transparent 33.25%, #bed5b20d 33.33%, transparent 33.53%, transparent 66.53%, #bed5b20d 66.67%, transparent 66.88%);
+}
+
+.floor {
+  height: var(--floor-height);
+  padding-inline: 55px;
+  border-top: 1px solid var(--gold-line);
+  gap: .6rem;
+  color: #ffebbd;
+  background: var(--glass);
+  box-shadow: inset 0 3px 0 #d1b56c1f, 0 -3px 14px #061b1845;
+}
+
+#pronounce { position: absolute; inset-inline-start: .75rem; top: 50%; transform: translateY(-50%); }
+#letterName { font-weight: 600; font-size: clamp(1rem, 3vw, 1.35rem); }
+
+.dock, .intro, #bloom b {
+  font-family: "Sifat Amiri", "Noto Naskh Arabic", Georgia, serif;
+  font-style: normal;
+  font-weight: 700;
+  background-image: linear-gradient(145deg, #eab75a 5%, #ffedb6 24%, #fff4c4 37%, #e6b45f 54%, #ffe598 70%, #c99541 93%);
+  filter: drop-shadow(0 2px 1px #462b0d) drop-shadow(0 0 6px #e4ae4c45);
+  padding-inline: .14em;
+}
+
+.dock { font-size: clamp(54px, 10vw, 72px); line-height: 1.18; }
+.intro { font-size: clamp(90px, 16vw, 128px); line-height: 1.38; }
+#bloom b { font-size: 60px; line-height: 1.3; }
+
+.card {
+  min-height: 45px;
+  padding: .45rem .36rem;
+  border: 1px solid #b79854;
+  border-radius: 999px;
+  color: #153e2e;
+  background: linear-gradient(150deg, #fffdf3 0%, #fbf4dd 57%, #e7d5a7 100%);
+  box-shadow: inset 0 0 0 2px #fff9e6, inset 0 0 0 3px #d4bd81, 0 2px 2px #061c1455, 0 6px 9px #031d1666;
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.toast:not(:empty) { padding: .22rem .65rem; border: 1px solid #bfa66b6b; }
+
+.veil { background: linear-gradient(155deg, #051d154f, #09271b7a); }
+
+.box, #aboutDialog {
+  border: 1px solid #d7b87a;
+  border-radius: 22px;
+  color: #163c2f;
+  background: linear-gradient(152deg, #fffcef 0%, #fbf2dd 64%, #f3e9cf 100%);
+  box-shadow: inset 0 0 0 3px #fffae9, inset 0 0 0 4px #d8c89d, 0 12px 38px #03191280;
+}
+
+.box { width: min(100%, 430px); padding: clamp(18px, 4vw, 34px); }
+.box #heading, #aboutDialog h2 { color: #11432f; }
+.box #info { color: #335545; }
+.menuPanel .box #info { max-width: 30ch; margin: .45rem auto 1rem; }
+.menuPanel #action, .box > #action, #aboutClose {
+  min-height: 44px;
+  border: 1px solid #937a40;
+  border-radius: 13px;
+  color: #fff4d5;
+  background: linear-gradient(140deg, #205b42, #0c392b);
+  box-shadow: inset 0 1px 0 #e6dc9d40, 0 3px 6px #19342426;
+}
+
+.box #extras button, .box #extras .menuLink {
+  border: 1px solid #b8a477;
+  border-radius: 12px;
+  color: #17442f;
+  background: #fff9e9;
+}
+.menuPanel #extras .menuLink { margin-top: .45rem; }
+.menuPanel #extras > button { margin: .36rem .18rem 0; }
+#scorecard { border-color: #bd9f56; color: #fff5d7; background: var(--glass); }
+.box #extras .shareScore { color: #fff2d2; background: #22543d; }
+#aboutDialog { padding: 1.5rem 1.4rem; }
+#aboutDialog a { text-underline-offset: .19em; }
+.sifatBoard[open] { border-color: #c09d58; box-shadow: 0 12px 38px #03191280; }
+.sifatBoard[open] .boardHead { color: #ffebbb; background: var(--glass); border-bottom: 1px solid #baa36b; }
+.sifatBoard[open] th { background: #ece9d7; }
+.hint { color: #d8d3ba; }
+
+@media (hover:hover) {
+  .headerTools button:hover, .headerTools a:hover, #back:hover, #pronounce:hover { background: #27543f; }
+  .box #extras button:hover, .box #extras .menuLink:hover { border-color: #8b773c; background: #faeecc; }
+  .box #extras .shareScore:hover { color: #0c3729; }
+}
+
+@media (max-width: 420px) {
+  main > header { min-height: 67px; grid-template-columns: 42px minmax(0, 1fr) auto; padding: .42rem .48rem; }
+  main > header .brand { text-align: start; }
+  header .brand h1 { font-size: clamp(1.23rem, 5.4vw, 1.5rem); }
+  header .brand small { font-size: .76rem; }
+  .headerTools { gap: .25rem; }
+  .headerTools .language, #back, #mute { min-width: 36px; width: auto; min-height: 39px; height: 39px; }
+  #mute, #back { width: 39px; }
+  .card { font-size: clamp(.91rem, 4.3vw, 1.05rem); }
+  .status { font-size: .82rem; }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  :root { --floor-height: 50px; }
+  main { padding-top: .25rem; }
+  main > header { min-height: 44px; padding: .2rem .65rem; border-radius: 12px; }
+  header .brand { display:flex; align-items: baseline; justify-content: center; gap:.55rem; }
+  header .brand h1 { font-size: 1.35rem; }
+  header .brand small { font-size:.77rem; }
+  .headerTools .language, #mute, #pronounce, #back { min-height:34px; height:34px; }
+  #pronounce, #mute, #back { width:34px; }
+  .status { min-height:32px; padding-block: 3px; }
+  .sky { height: max(190px, calc(100dvh - 94px)); }
+  .dock { font-size: 45px; }
+  .intro { font-size: 74px; }
+  .veil { padding: 5px; }
+  .box { max-height: 100%; padding: .7rem 1rem; border-radius: 16px; }
+  .box h2, #aboutDialog h2 { font-size: 1.35rem; }
+  .box p, .menuPanel .box #info { margin: .12rem auto .3rem; }
+  .menuPanel #action, .box .menuLink, .box #extras button { min-height:34px; padding: .32rem .7rem; }
+  .menuPanel #action { margin-top: .25rem; }
+  .menuPanel #extras .menuLink, .menuPanel #extras > button { margin-top: .2rem; }
+  .card { min-height: 35px; padding: .26rem .3rem; font-size: 1rem; }
+}
+
+/* Give the glyph its own fitted drawing area above the caption. */
+:root { --floor-height: clamp(76px,11dvh,98px); }
+.floor { isolation:isolate; display:grid; place-items:center; gap:0; padding:4px 0;
+  background:linear-gradient(115deg,#143e30b5,#08281ed9 50%,#204b36b3);
+  backdrop-filter:blur(15px) saturate(1.2); -webkit-backdrop-filter:blur(15px) saturate(1.2);
+  border:1px solid #e5bf6c; border-top:2px solid #fff2ae; border-radius:16px 16px 20px 20px;
+  box-shadow:inset 0 0 12px #d5a84c36,0 -1px 10px #ffd57170; }
+.floor::before {content:"";position:absolute;inset:-2px 8% auto;height:3px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#e6bb63,#fffce1,#e6bb63,transparent);
+  box-shadow:0 0 12px #ffe794; border-radius:50%;}
+.letterStack{display:grid;justify-items:center;align-content:center;grid-template-rows:minmax(0,1fr);height:100%;min-height:0;position:relative;z-index:1}
+.floor .dock{display:block;width:clamp(78px,22vw,144px);height:100%;min-height:0;padding:0;overflow:visible;background:none;filter:drop-shadow(0 1px 1px #38250c) drop-shadow(0 0 3px #cca54b70);}
+#letterInk {fill:#ffebaf;font-family:"Sifat Amiri",serif;font-weight:700;font-size:100px;}
+#bloom b{color:#103e2c;background:none;-webkit-text-fill-color:#103e2c;filter:none}
+.flowerBed{position:absolute;inset-block:4px 2px;width:min(28%,150px);pointer-events:none}
+.leftBloom{left:5px}.rightBloom{right:5px;scale:-1 1}
+.stem{position:absolute;bottom:0;width:51%;height:92%;object-fit:contain;object-position:center bottom;transform-origin:50% 96%;animation:flower-breeze var(--period,3.8s) ease-in-out infinite alternate}
+.stem.rear{left:21%;height:94%;filter:brightness(.82);--lean:6deg;--period:4.2s;animation-delay:-1.4s}
+.stem.outer{left:0;height:86%;--lean:-7deg;animation-delay:-2.6s}
+.stem.inner{right:0;height:70%;--lean:11deg;--period:3.3s;animation-delay:-.6s}
+.rightBloom .outer{height:93%;animation-delay:-1.3s}.rightBloom .inner{height:76%;animation-delay:-2.2s}
+@keyframes flower-breeze{from{transform:rotate(calc(var(--lean) - 4deg))}to{transform:rotate(calc(var(--lean) + 4deg))}}
+.sky::before{height:clamp(50px,26%,165px);background:url('assets/rain-clouds.webp') center 35%/cover no-repeat;opacity:.74;mask-image:linear-gradient(#000 0%,#000d 47%,transparent);-webkit-mask-image:linear-gradient(#000 0%,#000d 47%,transparent)}
+@media(max-height:520px) and (orientation:landscape){:root{--floor-height:57px}.floor{padding:3px 0}.floor .dock{width:82px}}
+@media(prefers-reduced-motion:reduce){.stem{animation:none}}
+
+.floor { overflow:visible }
+.flowerBed { overflow:hidden; inset-block:3px 1px; }
+.rightBloom { scale:1 }
+.garden { width:100%; height:100%; object-fit:contain; object-position:left bottom; transform-origin:25% 100%; animation:garden-wind 3.6s ease-in-out infinite alternate }
+.rightBloom .garden { object-position:right bottom; transform-origin:75% 100%; animation-delay:-2s }
+@keyframes garden-wind { from {transform:skewX(-2.6deg)} to {transform:skewX(2.6deg)} }
+.challenge .card {
+  background:linear-gradient(155deg,#fff7c7,#ffdd76 55%,#e6ac3c);
+  box-shadow:inset 0 0 0 2px #fff2b2,0 -2px 8px #ffdc73,0 3px 8px #25190866;
+}
+.challenge .card.wrongTrait {background:#f8d6cd}
+.fallTrail {position:absolute;top:0;left:0;width:30%;height:0;pointer-events:none;z-index:1}
+.fallTrail::before,.fallTrail::after {
+  content:"";position:absolute;bottom:-2px;left:7%;right:7%;
+  height:clamp(70px,14vh,120px);
+  background:linear-gradient(to top,#ffdc68ef,#f1ad3675 48%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+}
+.fallTrail::after {
+  background:repeating-linear-gradient(90deg,transparent 0 10%,#fff0aa 11%,#ffc55799 12%,transparent 15% 23%);
+  mask-image:linear-gradient(to top,#000, #000b 40%, transparent);
+  animation:trail-flow .48s ease-in-out infinite alternate;
+  transform-origin:center bottom;
+}
+@keyframes trail-flow {from{transform:scaleY(.76);opacity:.75}to{transform:scaleY(1.1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.fallTrail::after{animation:none}}
+@media(prefers-reduced-motion:reduce){.garden{animation:none}}
+
+dialog.scoreInvitation[open] {
+ position:fixed; inset:0; margin:0; width:100%; height:100%; max-width:none; max-height:none;
+ display:grid; align-content:center; justify-items:center; gap:1rem; box-sizing:border-box;
+ padding:clamp(18px,6vw,54px); text-align:center; border:0; border-radius:0;
+ background:radial-gradient(ellipse at center,#154e39,#062319 80%); color:#fff4cb;
+}
+.scoreInvitation strong {font-size:clamp(2.2rem,9vw,4rem);color:#ffdc83}
+.scoreInvitation p {font-size:clamp(1.15rem,4vw,1.7rem);line-height:1.6;margin:0}
