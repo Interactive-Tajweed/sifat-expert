@@ -63,7 +63,7 @@ function scoreMessage(points){
 let invitationTimer;
 function scheduleInvitation(){
  invitationTimer=setTimeout(()=>{
-   if(veil.hidden || el('scorecard').hidden || document.querySelector('dialog[open]'))return;
+   if(window.hasJoinedSifatBoard() || veil.hidden || el('scorecard').hidden || document.querySelector('dialog[open]'))return;
    const card=document.createElement('dialog');
    card.className='scoreInvitation';
    const title=document.createElement('strong');
@@ -88,8 +88,39 @@ function showScore(){
  el('finalPoints').textContent=bn(score);
  el('best').textContent=bn(best);
  el('scorecard').hidden=false;
- if(score>50)scheduleInvitation();
- if(score>0)extra(tr('লিডারবোর্ডে যুক্ত হতে নাম লিখুন','Enter a name to join the leaderboard'),()=>window.showScoreBoard(score))
+ if(score<=0)return;
+ const roundScore=score;
+ const control=document.createElement('button');
+ el('extras').append(control);
+ function showBoardButton(){
+   control.textContent=tr('🏆 লিডারবোর্ড','🏆 Leaderboard');
+   control.onclick=()=>window.showScoreBoard();
+ }
+ async function sync(){
+   control.disabled=true;
+   control.textContent=tr('স্কোর যাচাই হচ্ছে…','Checking score…');
+   try{
+     const result=await window.updateBoardRecord(roundScore);
+     if(!control.isConnected)return;
+     if(result.registered){
+       showBoardButton();
+     }else{
+       if(roundScore>50 && !window.hasJoinedSifatBoard())scheduleInvitation();
+       control.textContent=tr('লিডারবোর্ডে যুক্ত হতে নাম লিখুন','Enter a name to join the leaderboard');
+       control.onclick=()=>{
+         window.addEventListener('sifat-name-submitted',showBoardButton,{once:true});
+         window.showScoreBoard(roundScore);
+         document.querySelector('.sifatBoard').addEventListener('close',()=>{
+           window.removeEventListener('sifat-name-submitted',showBoardButton);
+         },{once:true});
+       };
+     }
+   }catch{
+     control.textContent=tr('স্কোর যাচাই করতে আবার চেষ্টা করুন','Retry score update');
+     control.onclick=sync;
+   }finally{control.disabled=false}
+ }
+ sync();
 }
 function shareButton(){extra(tr('সিফাত এক্সপার্ট বন্ধুদের সাথে শেয়ার করুন','Share your Sifat Expert game with friends'),shareResult);el('extras').lastElementChild.className='shareScore'}
 function returnHome(){

@@ -64,6 +64,16 @@
     try{device=localStorage.getItem('sifat-board-device')}catch{}
     if(!device){device=crypto.randomUUID();try{localStorage.setItem('sifat-board-device',device)}catch{}}
   }
+  const joinedKey='sifat-board-joined:'+ (device || 'browser');
+  let joined=false;
+  window.hasJoinedSifatBoard=()=>{
+    if(joined)return true;
+    try{return localStorage.getItem(joinedKey)==='1'}catch{return false}
+  };
+  function rememberRegistration(){
+    joined=true;
+    try{localStorage.setItem(joinedKey,'1')}catch{}
+  }
   async function api(path,data){
     const headers={};
     if(onPages)headers['X-Sifat-Device']=device;
@@ -92,8 +102,10 @@
         submit.disabled=edit.disabled=true;
         try{
           const result=await api('submit',{name,score});
+          rememberRegistration();
+          window.dispatchEvent(new Event('sifat-name-submitted'));
           if(!dialog.open || !box.isConnected) return;
-          entry.replaceChildren(notice(result.status==='approved'?tr('এই স্কোরটি ইতিমধ্যে অনুমোদিত।','This score is already approved.'):tr('নাম ও স্কোর জমা হয়েছে। অনুমোদনের পর বোর্ডে দেখা যাবে।','Name and score submitted. They will appear after approval.')));
+          entry.replaceChildren(notice(result.status==='approved'?tr('আপনার স্কোর গৃহীত হয়েছে।','Your score has been accepted.'):tr('নাম ও স্কোর জমা হয়েছে। অনুমোদনের পর বোর্ডে দেখা যাবে।','Name and score submitted. They will appear after approval.')));
           await loadBoard(generation);
         }catch(error){
           if(!box.isConnected)return;
@@ -129,7 +141,7 @@
         try{await api('enroll',{});await loadBoard(version);}
         catch{review.replaceChildren(notice(offline));control.disabled=false}
       }));
-      if(data.admin)tools.append(button(tr('নাম রিভিউ','Review names'),()=>openReview('pending')));
+      if(data.admin)tools.append(button(tr('নাম রিভিউ','Review names'),()=>openReview('approved')));
     }catch{
       if(version===generation && dialog.open) list.replaceChildren(notice(offline),button(tr('আবার চেষ্টা করুন','Try again'),()=>loadBoard(version)));
     }
@@ -192,6 +204,11 @@
     dialog.addEventListener('close',clear,{once:true});
     setTimeout(()=>{clear();dialog.removeEventListener('close',clear)},2550);
   }
+  window.updateBoardRecord = async score => {
+    const result=await api('record',{score});
+    if(result.registered)rememberRegistration();
+    return result;
+  };
   window.showScoreBoard=(score)=>{
     const version=++generation;++reviewVersion;entry.replaceChildren();tools.replaceChildren();review.replaceChildren();
     list.replaceChildren(notice(tr('লোড হচ্ছে…','Loading…')));

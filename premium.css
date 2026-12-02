@@ -301,3 +301,14 @@ dialog.scoreInvitation[open] {
 }
 .scoreInvitation strong {font-size:clamp(2.2rem,9vw,4rem);color:#ffdc83}
 .scoreInvitation p {font-size:clamp(1.15rem,4vw,1.7rem);line-height:1.6;margin:0}
+
+/* Reserve a right-hand column for Pause in both game modes. */
+.status {display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:start}
+.status #pauseBtn {grid-column:3;grid-row:1;justify-self:end}
+@media (max-width:540px) {
+  .status {grid-template-columns:minmax(0,1fr) auto;row-gap:2px}
+  .status #round,.status .scoreHud {grid-column:1;margin-inline-start:0;justify-self:start}
+  .status #round {grid-row:1}
+  .status .scoreHud {grid-row:2}
+  .status #pauseBtn {grid-column:2;grid-row:1 / span 2}
+}
