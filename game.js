@@ -33,7 +33,7 @@ const bn=n=>n.toLocaleString(english?'en':'bn'), el=id=>document.getElementById(
 const field=el('field'), sky=el('sky'), veil=el('veil');
 let letters,stage,deck,cards=[],spawned,handled,score,mode,frame,lastTime,clock,startScore,drag=null,introAnimation;
 function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-let mistakes=0,lesson=false;
+let mistakes=0,lesson=false,bonusFlower=null,bonusUsed=false,bonusToastTimer;
 function extra(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;el('extras').append(b)}
 function shareResult(){
  const message=tr('সিফাত এক্সপার্টে আমার স্কোর '+bn(score)+' পয়েন্ট। আপনিও খেলুন।','I scored '+bn(score)+' points in Sifat Expert. Play along!');
@@ -148,7 +148,7 @@ try{
  if(Array.isArray(saved))recent=[...new Set(saved.filter(c=>playable.includes(c)))];
 }catch{}
 function start(training=false){
- lesson=training===true;mistakes=0;
+ lesson=training===true;mistakes=0;bonusUsed=false;bonusFlower?.node.remove();bonusFlower=null;
  try{priorBest=Number(localStorage.getItem(bestKey))||0}catch{priorBest=0}
  trackGameEvent('game_start',{game_mode:lesson?'practice':'main'});
  const unseen=shuffle(playable.filter(c=>!recent.includes(c)));
@@ -199,7 +199,7 @@ function fitLetter(){
 }
 function challengeRound(){return !lesson && stage % 7 >= 4}
 function begin(){clearTimeout(invitationTimer);el("navigation").hidden=false;
- cancelAnimationFrame(frame);field.replaceChildren();cards=[];drag=null;mode='intro';startScore=score;
+ cancelAnimationFrame(frame);field.replaceChildren();cards=[];bonusFlower=null;bonusUsed=false;drag=null;mode='intro';startScore=score;
  const c=letters[stage],yes=traits.filter(t=>t.l.includes(c)),no=shuffle(traits.filter(t=>!t.l.includes(c))).slice(0,Math.min(7,5+stage));
  if(!lesson){
  recent=recent.filter(letter=>letter!==c).concat(c);
@@ -233,12 +233,35 @@ function updateScore(){
  el('crown').hidden=lesson || score<=priorBest;
  el('lives').textContent=lesson?'':'♥'.repeat(left)+'♡'.repeat(3-left);
  el('lives').setAttribute('aria-label',tr('বাকি লাইফ ','Lives left: ')+bn(left));
+ if(!lesson && score>=70 && left===1 && !bonusUsed)dropBonusFlower();
+}
+function dropBonusFlower(){
+ bonusUsed=true;
+ const flower=document.createElement('button');
+ flower.type='button';flower.className='lifeFlower';
+ flower.setAttribute('aria-label',tr('নার্গিস ফুলে টাচ করে ১টি লাইফ নিন','Tap the narcissus flower for one extra life'));
+ flower.innerHTML='<img src="assets/bonus-narcissus.png" alt=""><span class="srOnly">'+tr('একটি অতিরিক্ত লাইফ','One extra life')+'</span>';
+ field.append(flower);bonusFlower={node:flower,y:0,x:.5,phase:Math.random()*Math.PI*2};
+ flower.addEventListener('click',()=>{
+   if(!bonusFlower || mode!=='play')return;
+   const rect=flower.getBoundingClientRect(),area=field.getBoundingClientRect();
+   const reward=document.createElement('span');reward.className='lifeReward';reward.textContent='+1';
+   reward.style.left=(rect.left-area.left+rect.width/2)+'px';reward.style.top=(rect.top-area.top)+'px';field.append(reward);
+   bonusFlower=null;flower.remove();mistakes=Math.max(0,mistakes-1);updateScore();
+   window.gameSound?.effect('match');setTimeout(()=>reward.remove(),1000);
+ });
 }
 function resume(){sky.classList.add('playing');veil.hidden=true;mode='play';lastTime=performance.now();frame=requestAnimationFrame(tick)}
 function pause(){if(mode!=='play')return;mode='pause';drag=null;cancelAnimationFrame(frame);modal(tr("একটু বিরতি","Paused"),tr("প্রস্তুত হলে এখান থেকেই আবার খেলুন।","Resume whenever you are ready."),tr("চালিয়ে যাই","Continue"),resume)}
 el('pauseBtn').onclick=pause;document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
-function spawn(){
- const trait=deck[spawned],node=document.createElement('button'),card={trait,node,lane:spawned%3,y:0,dx:0,phase:spawned*2.4};spawned++;
+function freeLane(){
+ const gap=0.11;
+ const available=[0,1,2].filter(lane=>cards.every(card=>card.lane!==lane || card.y>Math.max(gap,card.node.offsetHeight/field.clientHeight+gap)));
+ if(!available.length)return null;
+ return available.sort((a,b)=>cards.filter(card=>card.lane===a).length-cards.filter(card=>card.lane===b).length)[0];
+}
+function spawn(lane){
+ const trait=deck[spawned],node=document.createElement('button'),card={trait,node,lane,y:0,dx:0,phase:spawned*2.4};spawned++;
  if(lesson)el('toast').textContent=handled?tr("এবার ভুল সিফাতটি পাশে ছুড়ে দিন।","Now swipe the incorrect sifat aside."):tr("এই সিফাতটি সঠিক। নিচে পড়তে দিন।","This sifat is correct. Let it fall.");node.className='card';node.textContent=trait.n;field.append(node);cards.push(card);
  if(challengeRound()){
    const trail=document.createElement('span');
@@ -254,7 +277,10 @@ function spawn(){
 }
 function tick(now){
  if(mode!=='play')return;const dt=Math.min(80,now-lastTime);lastTime=now;clock+=dt;
- if(spawned<deck.length&&(!spawned||clock>=(challengeRound()?1480:2050))&&cards.length<(lesson?1:3)){spawn();clock=0}
+ if(spawned<deck.length&&(!spawned||clock>=(challengeRound()?1480:2050))&&cards.length<(lesson?1:3)){
+   const lane=lesson?0:freeLane();
+   if(lane!==null){spawn(lane);clock=0}
+ }
  for(const card of [...cards]){if(!(lesson&&handled===1&&card.y>=0.46))card.y+=dt/(challengeRound()?4800:7200);const x=field.clientWidth*((card.lane+.5)/3)-card.node.offsetWidth/2;
  const wave=reducedMotion.matches||challengeRound()?0:Math.sin(card.phase+card.y*7.2);
  const drift=wave*Math.min(6,field.clientWidth*.012);
@@ -262,6 +288,14 @@ function tick(now){
  card.node.style.transform='translate('+(x+card.dx+drift)+'px,'+(Math.min(card.y,1)*(field.clientHeight-card.node.offsetHeight))+'px) rotate('+tilt+'deg)';
  if(card.trail)card.trail.style.transform=card.node.style.transform;
  if(card.y>=1)resolve(card,false);if(mode!=='play')return}
+ if(bonusFlower){
+   bonusFlower.y+=dt/8500;
+   const wave=reducedMotion.matches?0:Math.sin(now/650+bonusFlower.phase)*.035;
+   const x=field.clientWidth*(bonusFlower.x+wave)-bonusFlower.node.offsetWidth/2;
+   const y=bonusFlower.y*(field.clientHeight-bonusFlower.node.offsetHeight);
+   bonusFlower.node.style.transform='translate('+x+'px,'+y+'px) rotate('+(wave*28)+'deg)';
+   if(bonusFlower.y>=1){bonusFlower.node.remove();bonusFlower=null}
+ }
  frame=requestAnimationFrame(tick)
 }
 function animateCardExit(card,discard,delta){

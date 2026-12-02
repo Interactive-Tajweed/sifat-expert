@@ -302,13 +302,45 @@ dialog.scoreInvitation[open] {
 .scoreInvitation strong {font-size:clamp(2.2rem,9vw,4rem);color:#ffdc83}
 .scoreInvitation p {font-size:clamp(1.15rem,4vw,1.7rem);line-height:1.6;margin:0}
 
-/* Reserve a right-hand column for Pause in both game modes. */
-.status {display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:start}
-.status #pauseBtn {grid-column:3;grid-row:1;justify-self:end}
-@media (max-width:540px) {
-  .status {grid-template-columns:minmax(0,1fr) auto;row-gap:2px}
-  .status #round,.status .scoreHud {grid-column:1;margin-inline-start:0;justify-self:start}
-  .status #round {grid-row:1}
-  .status .scoreHud {grid-row:2}
-  .status #pauseBtn {grid-column:2;grid-row:1 / span 2}
+/* Keep the score and pause control in a fixed right-side stack. */
+.status {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto;
+ grid-template-rows:minmax(26px,auto) 34px;
+ align-items:center;
+ column-gap:8px;
+ row-gap:2px;
 }
+.status #round {grid-column:1;grid-row:1}
+.status .scoreHud {
+ grid-column:2;grid-row:1;
+ margin-inline-start:0;
+ justify-self:end;
+ white-space:nowrap;
+}
+.status #pauseBtn {
+ grid-column:2;grid-row:2;
+ justify-self:end;
+ align-self:start;
+ min-width:88px;
+ min-height:30px;
+}
+.card {width:26%;max-width:180px}
+.lifeFlower {
+ position:absolute;top:0;left:0;z-index:4;
+ width:clamp(54px,15vw,82px);height:clamp(54px,15vw,82px);
+ padding:3px;border:0;border-radius:50%;
+ background:transparent;filter:drop-shadow(0 0 8px #ffdc70) drop-shadow(0 0 17px #f5b83b99);
+ touch-action:manipulation;cursor:pointer;
+ animation:bonusGlow 1.8s ease-in-out infinite alternate;
+}
+.lifeFlower img {width:100%;height:100%;object-fit:contain;pointer-events:none}
+@keyframes bonusGlow {from{filter:drop-shadow(0 0 5px #ffdc70)}to{filter:drop-shadow(0 0 12px #fff0a0) drop-shadow(0 0 22px #f5b83bcc)}}
+.lifeReward {
+ position:absolute;z-index:5;transform:translate(-50%,-100%);
+ color:#fff1aa;font-size:1.15rem;font-weight:800;text-shadow:0 0 9px #ffcf54;
+ pointer-events:none;animation:lifeRewardUp 1s ease-out forwards
+}
+@keyframes lifeRewardUp {to{transform:translate(-50%,-170%);opacity:0}}
+.srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(prefers-reduced-motion:reduce){.lifeFlower{animation:none}}
