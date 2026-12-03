@@ -31,6 +31,15 @@ if(english){
 }
 const bn=n=>n.toLocaleString(english?'en':'bn'), el=id=>document.getElementById(id);
 const field=el('field'), sky=el('sky'), veil=el('veil');
+function fitMobileBoard(){
+ if(!sky)return;
+ if(!matchMedia('(max-width: 700px)').matches){sky.style.removeProperty('--mobile-board-height');return}
+ const viewport=window.visualViewport?.height||document.documentElement.clientHeight||window.innerHeight;
+ const pageTop=sky.getBoundingClientRect().top+window.scrollY;
+ sky.style.setProperty('--mobile-board-height',Math.max(260,Math.floor(viewport-pageTop))+'px');
+}
+window.addEventListener('resize',fitMobileBoard,{passive:true});
+window.visualViewport?.addEventListener('resize',fitMobileBoard,{passive:true});
 let letters,stage,deck,cards=[],spawned,handled,score,mode,frame,lastTime,clock,startScore,drag=null,introAnimation;
 function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let mistakes=0,lesson=false,bonusFlower=null,bonusUsed=false,bonusToastTimer;
@@ -139,7 +148,7 @@ function menu(){
  extra(tr('দুই চালের মহড়া','Two-move practice'),()=>start(true));
  extra(tr('🏆 লিডারবোর্ড','🏆 Leaderboard'),()=>window.showScoreBoard());
 }
-function modal(title,body,label,callback){clearTimeout(invitationTimer);sky.classList.remove('playing');el('shareMessage').textContent='';el('veil').classList.remove('menuPanel');el("scorecard").hidden=true;el("extras").replaceChildren();el("bloom").replaceChildren();veil.hidden=false;el('heading').textContent=title;el('info').textContent=body;el('action').textContent=label;el('action').onclick=callback;el('action').focus()}
+function modal(title,body,label,callback){clearTimeout(invitationTimer);sky.classList.remove('playing');el('shareMessage').textContent='';el('veil').classList.remove('menuPanel');el("scorecard").hidden=true;el("extras").replaceChildren();el("bloom").replaceChildren();veil.hidden=false;el('heading').textContent=title;el('info').textContent=body;el('action').textContent=label;el('action').onclick=callback;fitMobileBoard();el('action').focus()}
 const playable=L.filter(c=>c!=='ا');
 const historyKey='sifat-expert-recent-letters';
 let recent=[];
@@ -251,7 +260,7 @@ function dropBonusFlower(){
    window.gameSound?.effect('match');setTimeout(()=>reward.remove(),1000);
  });
 }
-function resume(){sky.classList.add('playing');veil.hidden=true;mode='play';lastTime=performance.now();frame=requestAnimationFrame(tick)}
+function resume(){sky.classList.add('playing');veil.hidden=true;mode='play';fitMobileBoard();lastTime=performance.now();frame=requestAnimationFrame(tick)}
 function pause(){if(mode!=='play')return;mode='pause';drag=null;cancelAnimationFrame(frame);modal(tr("একটু বিরতি","Paused"),tr("প্রস্তুত হলে এখান থেকেই আবার খেলুন।","Resume whenever you are ready."),tr("চালিয়ে যাই","Continue"),resume)}
 el('pauseBtn').onclick=pause;document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 function freeLane(){
