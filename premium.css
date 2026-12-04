@@ -304,7 +304,6 @@ header .brand h1 {
     max-height: none;
     margin: 0;
   }
-  .status:has(#pauseBtn[hidden]) { grid-template-rows: minmax(26px, auto); }
 }
 
 dialog.scoreInvitation[open] {
@@ -340,6 +339,12 @@ dialog.scoreInvitation[open] {
  min-height:30px;
 }
 .card {width:26%;max-width:180px}
+.card.wrongTrait {
+ border:2px solid #df3b32 !important;
+ background:linear-gradient(155deg,#fff5ed,#f5c0b6) !important;
+ color:#70251d !important;
+ box-shadow:inset 0 0 0 2px #fff0e8,0 0 0 2px #a8211a,0 4px 12px #1d0d0a70 !important;
+}
 .lifeFlower {
  position:absolute;top:0;left:0;z-index:4;
  width:clamp(54px,15vw,82px);height:clamp(54px,15vw,82px);

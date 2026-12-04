@@ -352,11 +352,11 @@ function resolve(card,discard,delta=1){
  if(!lesson)mistakes++;
  updateScore();
  const finalLife=!lesson && mistakes>=3;
+ card.node.classList.add('wrongTrait');
  if(!reducedMotion.matches){
    card.node.animate([{translate:'0'},{translate:'-6px'},{translate:'5px'},{translate:'-3px'},{translate:'0'}],{duration:260});
-   card.node.classList.add('wrongTrait');
  }
- afterFeedback(300,()=>{card.node.classList.remove('wrongTrait');modal(tr('আবার চেষ্টা করুন','Try again'),'❌ '+statement+'\n'+list,
+ afterFeedback(300,()=>{modal(tr('আবার চেষ্টা করুন','Try again'),'❌ '+statement+'\n'+list,
    finalLife?tr('ফলাফল দেখুন','View result'):tr('চালিয়ে যাই','Continue'),()=>{
      if(finalLife){
        trackGameEvent('game_over',{letter:c,round_number:stage+1,score,mistakes});
@@ -365,7 +365,7 @@ function resolve(card,discard,delta=1){
        extra(tr('শুরুর পর্দা','Main menu'),returnHome);
        shareButton();
      }else{
-       card.y=0;card.dx=0;el('pauseBtn').hidden=false;resume();
+       card.node.classList.remove('wrongTrait');card.y=0;card.dx=0;el('pauseBtn').hidden=false;resume();
      }
    })});
  return;
