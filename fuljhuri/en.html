@@ -100,7 +100,7 @@ function unlockGameAudio(){
   if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{});
   return ctx;
 }
-function letterAudioURL(c){return new URL('audio/letters/'+letterAudioFiles[c],document.baseURI).href}
+function letterAudioURL(c){const url=new URL('audio/letters/'+letterAudioFiles[c],document.baseURI);if(c==='و'||c==='ه')url.searchParams.set('v','waw-ha-2');return url.href}
 function prepareLetterAudio(c){
   if(!letterAudioFiles[c]||location.protocol==='file:')return Promise.resolve(null);
   const ctx=gameAudioContext();
